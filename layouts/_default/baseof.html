@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+
+  {{ $css := "css/site.css" | relURL }}
+  <link rel="stylesheet" href="{{ $css }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  {{ template "_internal/google_analytics.html" . }}
+</head>
+
+<body class="font-sans antialiased bg-white text-zinc-700 dark:bg-[#0a0a0a] dark:text-zinc-400 text-[15px] leading-relaxed">
+
+  <!-- ===== Nav ===== -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-[#0a0a0a]/85 border-b border-zinc-200 dark:border-zinc-900">
+    {{ partial "header.html" . }}
+  </header>
+
+  <main id="top" class="max-w-2xl mx-auto px-6">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-900">
+    <div class="max-w-2xl mx-auto px-6 py-8 flex items-center justify-between font-mono text-[12px] text-zinc-400 dark:text-zinc-600">
+      <span>&copy; {{ now.Format "2006" }} {{ .Site.Params.author }}</span>
+      <span class="select-none">-- EOF --</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+    var menu = document.getElementById('mobile-menu');
+    document.getElementById('menu-toggle').addEventListener('click', function () { menu.classList.toggle('hidden'); });
+    document.querySelectorAll('.mobile-link').forEach(function (l) {
+      l.addEventListener('click', function () { menu.classList.add('hidden'); });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{{ define "main" }}
+  <!-- ===== Hero ===== -->
+  <section class="py-20 md:py-28 font-mono">
+    <p class="text-emerald-500"><span class="text-zinc-400 dark:text-zinc-600 select-none">$ </span>whoami</p>
+    <h1 class="mt-3 text-2xl md:text-3xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight cursor">
+      {{ .Site.Title }}
+    </h1>
+    <p class="mt-6 font-sans text-zinc-600 dark:text-zinc-400 max-w-xl">
+      {{ .Site.Params.tagline }}
+    </p>
+    <p class="mt-4 text-[13px] text-zinc-500">
+      <span class="text-zinc-400 dark:text-zinc-600 select-none">currently</span>
+      &nbsp;{{ .Site.Params.currently }}
+    </p>
+  </section>
+
+  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
+
+  <!-- ===== Work ===== -->
+  <section id="work" class="py-14 md:py-16 scroll-mt-12">
+    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-8 select-none">// projects</h2>
+
+    <div class="space-y-8">
+      {{ range .Site.Data.projects.project }}
+      <article>
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-mono font-medium text-zinc-900 dark:text-zinc-100">{{ .name }}</h3>
+          <span class="font-mono text-[12px] text-zinc-400 dark:text-zinc-600 shrink-0">{{ .year }}</span>
+        </div>
+        <p class="mt-1.5 text-zinc-600 dark:text-zinc-400">{{ .description }}</p>
+        <p class="mt-2 font-mono text-[12px] text-zinc-500">{{ delimit .stack " · " }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
+
+  <!-- ===== Writing ===== -->
+  <section id="writing" class="py-14 md:py-16 scroll-mt-12">
+    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-8 select-none">// writing</h2>
+
+    {{ $posts := .Site.GetPage "/posts" }}
+    <ul class="divide-y divide-zinc-100 dark:divide-zinc-900">
+      {{ range first 4 $posts.Pages }}
+      <li>{{ partial "post-row.html" . }}</li>
+      {{ else }}
+      <li><p class="py-4 text-zinc-500">Nothing published yet — check back soon.</p></li>
+      {{ end }}
+    </ul>
+
+    {{ if gt (len $posts.Pages) 4 }}
+    <p class="mt-6 font-mono text-[13px]">
+      <a href="{{ $posts.RelPermalink }}" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">all writing &rarr;</a>
+    </p>
+    {{ end }}
+  </section>
+
+  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="py-14 md:py-16 scroll-mt-12">
+    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-6 select-none">// about</h2>
+    <div class="md-content space-y-4 max-w-xl">
+      {{ with .Site.GetPage "/about" }}{{ .Content }}{{ end }}
+    </div>
+    <p class="font-mono text-[13px] text-zinc-500 pt-6">
+      stack: {{ delimit .Site.Params.stack " · " }}
+    </p>
+  </section>
+{{ end }}

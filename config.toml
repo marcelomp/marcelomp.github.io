@@ -1,73 +1,37 @@
 baseURL = 'https://uifab.dev/'
 languageCode = 'en-us'
-title = 'uifab'
-theme = 'typo'
+title = 'marcelo — software engineer'
 
-# Google analytics code
-googleAnalytics = "G-GTX35VC8NB"
+[services]
+  [services.googleAnalytics]
+    ID = 'G-GTX35VC8NB'
 
 [taxonomies]
-tag = 'tags'
+  tag = 'tags'
 
 [params]
-# Meta description
-description = "Personal web site"
+  description = 'Software engineer. Backend systems, developer tooling, and notes on building reliable software.'
+  author = 'marcelo'
+  tagline = 'I build backend systems and developer tools. I like small dependencies, boring architecture, and code that reads like it was written on purpose.'
+  currently = 'distributed systems, mostly Go & Rust'
+  stack = ['go', 'rust', 'typescript', 'postgres', 'kubernetes', 'kafka', 'grpc']
 
-# Appearance settings
-theme = 'auto'
-colorPalette = 'default'
-hideHeader = false
+  # Social links shown in the about section
+  [[params.social]]
+    name = 'github'
+    url = 'https://github.com/marcelomp'
 
-# Intro on main page, content is markdown
-homeIntroTitle = 'Hello!'
-homeIntroContent = """
-I am a Software Engineer!
-"""
+  [[params.social]]
+    name = 'linkedin'
+    url = 'https://www.linkedin.com/in/marcelo-pereira-3bba2270/'
 
-# Collection to display on home
-homeCollectionTitle = 'Posts'
-homeCollection = 'posts'
+  [[params.social]]
+    name = 'instagram'
+    url = 'https://instagram.com/uifab'
 
-# Lists parameters
-paginationSize = 100
-listSummaries = true
-listDateFormat = '2 Jan 2006'
-
-# Breadcrumbs
-[params.breadcrumbs]
-enabled = true
-showCurrentPage = true
-home = "Home"
-
-# Social icons
-[[params.social]]
-name = "instagram"
-url = "https://instagram.com/uifab"
-
-[[params.social]]
-name = "tiktok"
-url = "https://tiktok.com/@uifab"
-
-[[params.social]]
-name = "github"
-url = "https://github.com/marcelomp"
-
-[[params.social]]
-name = "linkedin"
-url = "https://www.linkedin.com/in/marcelo-pereira-3bba2270/"
-
-# Main menu pages
-[[params.menu]]
-name = "home"
-url = "/"
-
-[[params.menu]]
-name = "posts"
-url = "/posts"
-
-[[params.menu]]
-name = "about"
-url = "/about"
+  [[params.social]]
+    name = 'tiktok'
+    url = 'https://tiktok.com/@uifab'
 
 # Syntax highlight on code blocks
 [markup]

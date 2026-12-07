@@ -1,0 +1,23 @@
+<nav class="max-w-2xl mx-auto px-6 h-12 flex items-center justify-between font-mono text-[13px]">
+  {{ $home := "" | relURL }}
+  <a href="{{ $home }}#top" class="text-zinc-900 dark:text-zinc-100 hover:text-emerald-500 transition-colors">~/{{ .Site.Params.author }}</a>
+  <div class="flex items-center gap-6">
+    <a href="{{ $home }}#work" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">work</a>
+    <a href="{{ $home }}#writing" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">writing</a>
+    <a href="{{ $home }}#about" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">about</a>
+    <button id="theme-toggle" aria-label="Toggle theme" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+      <span class="hidden dark:inline">light</span>
+      <span class="inline dark:hidden">dark</span>
+    </button>
+    <button id="menu-toggle" aria-label="Open menu" class="sm:hidden text-zinc-500">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div id="mobile-menu" class="hidden sm:hidden border-t border-zinc-200 dark:border-zinc-900">
+  <div class="px-6 py-3 flex flex-col gap-3 font-mono text-[13px]">
+    <a href="{{ $home }}#work" class="mobile-link text-zinc-500">work</a>
+    <a href="{{ $home }}#writing" class="mobile-link text-zinc-500">writing</a>
+    <a href="{{ $home }}#about" class="mobile-link text-zinc-500">about</a>
+  </div>
+</div>
