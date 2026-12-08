@@ -1,150 +1,61 @@
 {{ define "main" }}
-  <div class="backdrop" id="scanhost" aria-hidden="true"></div>
-
   <!-- ===== Hero ===== -->
-  <section class="fade-in py-20 md:py-32 font-mono">
-    <p class="text-accent-light dark:text-accent-dark"><span class="text-zinc-400 dark:text-zinc-600 select-none">$ </span>whoami</p>
-    <h1 class="mt-4 text-3xl md:text-5xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight cursor">
-      {{ .Site.Params.author }} — software engineer
-    </h1>
-    <p class="mt-6 font-sans text-zinc-600 dark:text-zinc-400 max-w-xl">
-      {{ .Site.Params.tagline }}
-    </p>
-    <p class="mt-4 text-[13px] text-zinc-500">
-      <span class="text-zinc-400 dark:text-zinc-600 select-none">currently</span>
-      &nbsp;{{ .Site.Params.currently }}
-    </p>
-    <div class="mt-6 flex items-center gap-4">
+  <div class="hero">
+    <i class="pl tl"></i><i class="pl tr"></i>
+    <div class="cmd"><span>$&nbsp;</span><span class="type">whoami</span><span class="caret"></span></div>
+    <h1 class="rise" style="animation-delay:1.1s">{{ .Site.Params.author }} — <em>software engineer</em></h1>
+    <p class="lead rise" style="animation-delay:1.3s">{{ .Site.Params.tagline }}</p>
+    <div class="rise" style="animation-delay:1.5s">
+      <span class="status"><span class="dot"></span>currently <b>{{ .Site.Params.currently }}</b></span>
+    </div>
+    <div class="soc rise" style="animation-delay:1.7s">
       {{ range .Site.Params.social }}
-      <a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}" class="text-zinc-400 dark:text-zinc-600 hover:text-accent-light dark:hover:text-accent-dark transition-colors">
-        {{ partial "social-icon.html" .name }}
-      </a>
+      <a class="ico" href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "social-icon.html" .name }}</a>
       {{ end }}
     </div>
-  </section>
-
-  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
+  </div>
 
   <!-- ===== Work ===== -->
-  <section id="work" class="py-14 md:py-16 scroll-mt-12">
-    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-8 select-none">// projects</h2>
-
-    <div class="space-y-4">
-      {{ range .Site.Data.projects.project }}
-      <article class="reveal group -mx-4 rounded-lg border border-transparent p-4 transition duration-300 hover:border-zinc-200 dark:hover:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
-        <div class="flex items-baseline justify-between gap-4">
-          <h3 class="font-mono font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-accent-light dark:group-hover:text-accent-dark transition-colors">{{ .name }}</h3>
-          <span class="font-mono text-[12px] text-zinc-400 dark:text-zinc-600 shrink-0">{{ .year }}</span>
-        </div>
-        <p class="mt-1.5 text-zinc-600 dark:text-zinc-400">{{ .description }}</p>
-        <p class="mt-2 font-mono text-[12px] text-zinc-500">{{ delimit .stack " · " }}</p>
-      </article>
-      {{ end }}
-    </div>
-  </section>
-
-  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
-
-  <!-- ===== Writing ===== -->
-  <section id="writing" class="py-14 md:py-16 scroll-mt-12">
-    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-8 select-none">// writing</h2>
-
-    {{ $posts := .Site.GetPage "/posts" }}
-    <ul class="divide-y divide-zinc-100 dark:divide-zinc-900">
-      {{ range first 4 $posts.Pages }}
-      <li class="reveal">{{ partial "post-row.html" . }}</li>
-      {{ else }}
-      <li><p class="py-4 text-zinc-500">Nothing published yet — check back soon.</p></li>
-      {{ end }}
-    </ul>
-
-    {{ if gt (len $posts.Pages) 4 }}
-    <p class="mt-6 font-mono text-[13px]">
-      <a href="{{ $posts.RelPermalink }}" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">all writing &rarr;</a>
-    </p>
+  <section id="work">
+    <h2><b>//</b> projects</h2>
+    {{ range $i, $p := .Site.Data.projects.project }}
+    <a class="row" href="{{ with $p.url }}{{ . }}{{ else }}#work{{ end }}">
+      <i class="pl tl"></i><i class="pl tr"></i><i class="pl bl"></i><i class="pl br"></i>
+      <span class="idx">{{ printf "%02d" (add $i 1) }}</span>
+      <h3><span class="tt" style="--n:{{ len $p.name }}">{{ $p.name }}</span><span class="car"></span><span class="arr">&rarr;</span></h3>
+      <span class="yr">{{ $p.year }}</span>
+      <p>{{ $p.description }}</p>
+      <div class="tags">{{ range $p.stack }}<span>{{ . }}</span>{{ end }}</div>
+    </a>
     {{ end }}
   </section>
 
-  <div class="h-px bg-zinc-200 dark:bg-zinc-900"></div>
-
-  <!-- ===== About ===== -->
-  <section id="about" class="py-14 md:py-16 scroll-mt-12">
-    <h2 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-6 select-none">// about</h2>
-    <div class="md-content space-y-4 max-w-xl">
-      {{ with .Site.GetPage "/about" }}{{ .Content }}{{ end }}
-    </div>
-    <p class="font-mono text-[13px] text-zinc-500 pt-2">
-      stack: {{ delimit .Site.Params.stack " · " }}
-    </p>
+  <!-- ===== Writing ===== -->
+  <section id="writing">
+    <h2><b>//</b> writing</h2>
+    {{ $posts := .Site.GetPage "/posts" }}
+    {{ range first 4 $posts.Pages }}
+    <a class="row" href="{{ .RelPermalink }}">
+      <i class="pl tl"></i><i class="pl tr"></i><i class="pl bl"></i><i class="pl br"></i>
+      <span class="idx">{{ .Date.Format "01.02" }}</span>
+      <h3><span class="tt" style="--n:{{ len .Title }}">{{ .Title }}</span><span class="car"></span><span class="arr">&rarr;</span></h3>
+      <span class="yr">{{ .Date.Format "2006" }}</span>
+      {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .ReadingTime }} min read</p>{{ end }}
+      <div class="tags">{{ range .GetTerms "tags" }}<span>{{ .LinkTitle }}</span>{{ end }}</div>
+    </a>
+    {{ else }}
+    <p class="empty">$ ls posts/<br>Nothing published yet — check back soon.<span class="caret" style="margin-left:6px"></span></p>
+    {{ end }}
+    {{ if gt (len $posts.Pages) 4 }}
+    <p><a class="backlink" href="{{ $posts.RelPermalink }}">all writing &rarr;</a></p>
+    {{ end }}
   </section>
 
-  <script>
-    // Scan line: a comet that occasionally crosses the backdrop grid
-    // edge to edge — random axis, random direction, random grid lane.
-    // Its head reinforces the dashed line it rides; behind it, a
-    // gradient tail fades out (the trail). Each sweep gets its own
-    // element (removed on finish) so comets can overlap and never
-    // cancel each other mid-flight. Decorative only: disabled for
-    // reduced-motion users.
-    (function () {
-      var host = document.getElementById('scanhost');
-      if (!host) return;
-      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-
-      var CELL = 44; // must match the grid tile size in input.css
-
-      function sweep() {
-        var vw = window.innerWidth, vh = window.innerHeight;
-        var horizontal = Math.random() < 0.5;
-        var reverse = Math.random() < 0.5; // right→left / bottom→top
-        var dark = document.documentElement.classList.contains('dark');
-        var color = dark ? '138,168,208' : '62,111,168';
-
-        var span = horizontal ? vw : vh;
-        // Comet: bright head, long fading tail behind it.
-        var len = Math.max(220, span * 0.45);
-
-        // Ride a random grid lane (not the outermost ones).
-        var lanes = Math.floor(span / CELL) - 2;
-        var pos = lanes > 0 ? (1 + Math.floor(Math.random() * lanes)) * CELL : CELL;
-
-        var el = document.createElement('div');
-        el.className = 'scanline';
-
-        var axis = horizontal ? 'X' : 'Y';
-        // Fully off the starting edge → fully off the ending edge.
-        var from = reverse ? span : -len;
-        var to = reverse ? -len : span;
-        var dir = horizontal ? (reverse ? 'to left' : 'to right')
-                             : (reverse ? 'to top' : 'to bottom');
-        var grad = 'linear-gradient(' + dir + ',transparent,rgba(' + color +
-                   ',.2) 55%,rgba(' + color + ',.45))';
-
-        if (horizontal) {
-          el.style.cssText = 'width:' + len + 'px;height:1px;top:' + pos + 'px;background:' + grad;
-        } else {
-          el.style.cssText = 'width:1px;height:' + len + 'px;left:' + pos + 'px;background:' + grad;
-        }
-        host.appendChild(el);
-
-        var duration = 12000 + Math.random() * 4000;
-        var anim = el.animate([
-          { transform: 'translate' + axis + '(' + from + 'px)' },
-          { transform: 'translate' + axis + '(' + to + 'px)' }
-        ], { duration: duration, easing: 'linear' });
-        anim.onfinish = function () { el.remove(); };
-        setTimeout(function () { el.remove(); }, duration + 5000); // safety net
-        schedule();
-      }
-
-      function schedule() {
-        setTimeout(function () {
-          if (!document.hidden) sweep();
-          else schedule(); // tab in background: retry after another delay
-        }, 1600 + Math.random() * 2600);
-      }
-
-      schedule();
-    })();
-  </script>
+  <!-- ===== About ===== -->
+  <section id="about" class="about cb">
+    <i class="pl bl"></i><i class="pl br"></i>
+    <h2><b>//</b> about</h2>
+    {{ with .Site.GetPage "/about" }}<div class="md">{{ .Content }}</div>{{ end }}
+    <div class="stack">{{ range .Site.Params.stack }}<span>{{ . }}</span>{{ end }}</div>
+  </section>
 {{ end }}

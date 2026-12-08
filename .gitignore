@@ -30,3 +30,6 @@ Thumbs.db
 
 # Claude Code local files
 /.claude/
+
+# Design reference (temporary)
+/reference/

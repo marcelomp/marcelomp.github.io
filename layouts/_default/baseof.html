@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,91 +10,53 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <script>
-    // Apply the stored theme choice before first paint. Values:
-    // 'light' | 'dark' | 'system' (default). Falls back to system when
-    // storage is unavailable.
-    (function () {
-      var pref = 'system';
-      try { pref = localStorage.getItem('theme') || 'system'; } catch (e) {}
-      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (dark) document.documentElement.classList.add('dark');
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
   {{ template "_internal/google_analytics.html" . }}
 </head>
 
-<body class="font-sans antialiased bg-white text-zinc-700 dark:bg-[#0a0a0a] dark:text-zinc-400 text-[15px] leading-relaxed">
+<body>
+<div class="pg">
+  {{ partial "backdrop.html" . }}
 
-  <!-- ===== Nav ===== -->
-  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-[#0a0a0a]/85 border-b border-zinc-200 dark:border-zinc-900">
+  <nav>
     {{ partial "header.html" . }}
-  </header>
+  </nav>
 
-  <main id="top" class="corner-frame relative z-10 max-w-2xl mx-auto px-6">
+  <main class="wrap" id="top">
     {{ block "main" . }}{{ end }}
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="relative z-10 border-t border-zinc-200 dark:border-zinc-900">
-    <div class="max-w-2xl mx-auto px-6 py-8 flex items-center justify-between font-mono text-[12px] text-zinc-400 dark:text-zinc-600">
+  <footer>
+    <div class="wrap">
       <span>&copy; {{ now.Format "2006" }} {{ .Site.Params.author }}</span>
-      <span class="select-none">-- EOF --</span>
+      <span>-- EOF --</span>
     </div>
   </footer>
+</div>
 
-  <script>
-    // Theme segmented control (light / dark / system). The choice is
-    // persisted to localStorage; if storage is unavailable (blocked,
-    // private mode), it falls back to an in-memory variable for the
-    // session. 'system' tracks the OS preference live.
-    (function () {
-      var mem = null;
-      function getPref() {
-        try { return localStorage.getItem('theme') || 'system'; }
-        catch (e) { return mem || 'system'; }
-      }
-      function store(p) {
-        try { localStorage.setItem('theme', p); }
-        catch (e) { mem = p; }
-      }
-
-      var media = window.matchMedia('(prefers-color-scheme: dark)');
-      function resolve(p) { return p === 'system' ? (media.matches ? 'dark' : 'light') : p; }
-      function apply(p) { document.documentElement.classList.toggle('dark', p === 'dark'); }
-
-      var opts = document.querySelectorAll('.theme-opt');
-      function select(p) {
-        store(p);
-        apply(resolve(p));
-        opts.forEach(function (b) {
-          b.setAttribute('aria-checked', b.dataset.theme === p ? 'true' : 'false');
-        });
-      }
-
-      opts.forEach(function (b) {
-        b.addEventListener('click', function () { select(b.dataset.theme); });
+<script>
+  // Theme control persistence: light/dark/system choice stored in
+  // localStorage, with an in-memory fallback when storage is blocked.
+  // The radios themselves drive the CSS via :has(); this only syncs
+  // the saved choice in and out.
+  (function () {
+    var mem = null;
+    function get() {
+      try { return localStorage.getItem('theme') || 'system'; }
+      catch (e) { return mem || 'system'; }
+    }
+    var p = get();
+    var el = document.getElementById('t-' + p);
+    if (el) el.checked = true;
+    document.querySelectorAll('.opt input').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var v = r.value;
+        try { localStorage.setItem('theme', v); }
+        catch (e) { mem = v; }
       });
-
-      // While in system mode, follow OS theme changes live.
-      var onMedia = function () { if (getPref() === 'system') apply(media.matches ? 'dark' : 'light'); };
-      if (media.addEventListener) media.addEventListener('change', onMedia);
-
-      // Reflect the current preference on the control.
-      var pref = getPref();
-      opts.forEach(function (b) {
-        b.setAttribute('aria-checked', b.dataset.theme === pref ? 'true' : 'false');
-      });
-    })();
-
-    var menu = document.getElementById('mobile-menu');
-    document.getElementById('menu-toggle').addEventListener('click', function () { menu.classList.toggle('hidden'); });
-    document.querySelectorAll('.mobile-link').forEach(function (l) {
-      l.addEventListener('click', function () { menu.classList.add('hidden'); });
     });
-  </script>
+  })();
+</script>
 </body>
 </html>

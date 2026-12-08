@@ -1,7 +1,7 @@
 {{ define "title" }}{{ .Title }} — {{ .Site.Params.author }}{{ end }}
 {{ define "main" }}
-<article class="py-14 md:py-16">
-  <h1 class="text-2xl md:text-3xl font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">{{ .Title }}</h1>
-  <div class="md-content mt-8">{{ .Content }}</div>
+<article class="pagehead">
+  <h1 class="rise">{{ .Title }}</h1>
+  <div class="md">{{ .Content }}</div>
 </article>
 {{ end }}

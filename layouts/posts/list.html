@@ -1,13 +1,18 @@
 {{ define "title" }}writing — {{ .Site.Params.author }}{{ end }}
 {{ define "main" }}
-<section class="py-14 md:py-16">
-  <h1 class="font-mono text-[13px] text-zinc-400 dark:text-zinc-600 mb-8 select-none">// all writing</h1>
-  <ul class="divide-y divide-zinc-100 dark:divide-zinc-900">
-    {{ range .Pages }}
-    <li>{{ partial "post-row.html" . }}</li>
-    {{ else }}
-    <li><p class="py-4 text-zinc-500">Nothing published yet — check back soon.</p></li>
-    {{ end }}
-  </ul>
+<section style="border-top:0">
+  <h2><b>//</b> all writing</h2>
+  {{ range .Pages }}
+  <a class="row" href="{{ .RelPermalink }}">
+    <i class="pl tl"></i><i class="pl tr"></i><i class="pl bl"></i><i class="pl br"></i>
+    <span class="idx">{{ .Date.Format "01.02" }}</span>
+    <h3><span class="tt" style="--n:{{ len .Title }}">{{ .Title }}</span><span class="car"></span><span class="arr">&rarr;</span></h3>
+    <span class="yr">{{ .Date.Format "2006" }}</span>
+    {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .ReadingTime }} min read</p>{{ end }}
+    <div class="tags">{{ range .GetTerms "tags" }}<span>{{ .LinkTitle }}</span>{{ end }}</div>
+  </a>
+  {{ else }}
+  <p class="empty">$ ls posts/<br>Nothing published yet — check back soon.<span class="caret" style="margin-left:6px"></span></p>
+  {{ end }}
 </section>
 {{ end }}
