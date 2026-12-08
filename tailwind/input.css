@@ -61,9 +61,9 @@
   position: absolute;
   inset: 0;
   background-image:
-    /* detail tile: solid vertical run, accent cross, square node,
-       dot, diagonal tick — spread across the 220px lattice */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M110 0v44' fill='none' stroke='%2371717a' stroke-opacity='.35'/%3E%3Cpath d='M38 132h12M44 126v12' fill='none' stroke='%233e6fa8' stroke-opacity='.45'/%3E%3Cpath d='M170 132h12v12h-12z' fill='none' stroke='%2371717a' stroke-opacity='.4'/%3E%3Ccircle cx='88' cy='198' r='1.5' fill='%2371717a' fill-opacity='.55'/%3E%3Cpath d='M176 8l24 24' fill='none' stroke='%2371717a' stroke-opacity='.22'/%3E%3C/svg%3E"),
+    /* detail tile: accent cross, square node, dot —
+       spread across the 220px lattice */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M38 132h12M44 126v12' fill='none' stroke='%233e6fa8' stroke-opacity='.45'/%3E%3Cpath d='M170 132h12v12h-12z' fill='none' stroke='%2371717a' stroke-opacity='.4'/%3E%3Ccircle cx='88' cy='198' r='1.5' fill='%2371717a' fill-opacity='.55'/%3E%3C/svg%3E"),
     /* base dashed grid, 44px cells */
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%23a1a1aa' stroke-opacity='.22' stroke-dasharray='5 7'/%3E%3C/svg%3E");
   background-size: 220px 220px, 44px 44px;
@@ -72,21 +72,18 @@
 }
 .dark .backdrop::after {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M110 0v44' fill='none' stroke='%2352525b' stroke-opacity='.9'/%3E%3Cpath d='M38 132h12M44 126v12' fill='none' stroke='%238aa8d0' stroke-opacity='.5'/%3E%3Cpath d='M170 132h12v12h-12z' fill='none' stroke='%2352525b' stroke-opacity='.7'/%3E%3Ccircle cx='88' cy='198' r='1.5' fill='%2371717a' fill-opacity='.6'/%3E%3Cpath d='M176 8l24 24' fill='none' stroke='%2352525b' stroke-opacity='.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M38 132h12M44 126v12' fill='none' stroke='%238aa8d0' stroke-opacity='.5'/%3E%3Cpath d='M170 132h12v12h-12z' fill='none' stroke='%2352525b' stroke-opacity='.7'/%3E%3Ccircle cx='88' cy='198' r='1.5' fill='%2371717a' fill-opacity='.6'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%233f3f46' stroke-opacity='.5' stroke-dasharray='5 7'/%3E%3C/svg%3E");
 }
 
 /* ===== Scan line: sweeps across the backdrop grid =====
-   A 1px line with gradient-faded ends, spawned at a random grid
-   line (horizontal or vertical) by JS. Base state: invisible;
-   the sweep animates transform + opacity only (compositor). */
+   Each sweep is a fresh element created by JS with its size and
+   gradient set inline; it animates transform only (compositor)
+   and is removed when the animation finishes. */
 .scanline {
   position: absolute;
   left: 0;
   top: 0;
-  width: 0;
-  height: 0;
-  opacity: 0;
   z-index: 1; /* above the ::after grid layer, which otherwise paints over children */
   pointer-events: none;
   will-change: transform;

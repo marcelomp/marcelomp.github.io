@@ -1,7 +1,5 @@
 {{ define "main" }}
-  <div class="backdrop" aria-hidden="true">
-    <div class="scanline" id="scanline"></div>
-  </div>
+  <div class="backdrop" id="scanhost" aria-hidden="true"></div>
 
   <!-- ===== Hero ===== -->
   <section class="fade-in py-20 md:py-32 font-mono">
@@ -81,12 +79,16 @@
   </section>
 
   <script>
-    // Scan line: a thin gradient-ended line that occasionally sweeps
-    // across the backdrop grid — random axis, random grid line, random
-    // interval. Decorative only: disabled for reduced-motion users.
+    // Scan line: a comet that occasionally crosses the backdrop grid
+    // edge to edge — random axis, random direction, random grid lane.
+    // Its head reinforces the dashed line it rides; behind it, a
+    // gradient tail fades out (the trail). Each sweep gets its own
+    // element (removed on finish) so comets can overlap and never
+    // cancel each other mid-flight. Decorative only: disabled for
+    // reduced-motion users.
     (function () {
-      var line = document.getElementById('scanline');
-      if (!line) return;
+      var host = document.getElementById('scanhost');
+      if (!host) return;
       if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
       var CELL = 44; // must match the grid tile size in input.css
@@ -94,36 +96,44 @@
       function sweep() {
         var vw = window.innerWidth, vh = window.innerHeight;
         var horizontal = Math.random() < 0.5;
+        var reverse = Math.random() < 0.5; // right→left / bottom→top
         var dark = document.documentElement.classList.contains('dark');
         var color = dark ? '138,168,208' : '62,111,168';
 
-        // Length: 25–45% of the travel axis, at least 140px.
         var span = horizontal ? vw : vh;
-        var len = Math.max(140, (0.25 + Math.random() * 0.2) * span);
+        // Comet: bright head, long fading tail behind it.
+        var len = Math.max(220, span * 0.45);
 
-        // Spawn on a random grid line (not the outermost ones).
+        // Ride a random grid lane (not the outermost ones).
         var lanes = Math.floor(span / CELL) - 2;
         var pos = lanes > 0 ? (1 + Math.floor(Math.random() * lanes)) * CELL : CELL;
 
+        var el = document.createElement('div');
+        el.className = 'scanline';
+
+        var axis = horizontal ? 'X' : 'Y';
+        // Fully off the starting edge → fully off the ending edge.
+        var from = reverse ? span : -len;
+        var to = reverse ? -len : span;
+        var dir = horizontal ? (reverse ? 'to left' : 'to right')
+                             : (reverse ? 'to top' : 'to bottom');
+        var grad = 'linear-gradient(' + dir + ',transparent,rgba(' + color +
+                   ',.2) 55%,rgba(' + color + ',.45))';
+
         if (horizontal) {
-          line.style.cssText = 'width:' + len + 'px;height:1px;top:' + pos +
-            'px;left:0;opacity:0;z-index:1;background:linear-gradient(to right,transparent,rgba(' + color + ',.22),transparent)';
-          line.animate([
-            { transform: 'translateX(' + (-len) + 'px)', opacity: 0 },
-            { opacity: 1, offset: 0.15 },
-            { opacity: 1, offset: 0.85 },
-            { transform: 'translateX(' + vw + 'px)', opacity: 0 }
-          ], { duration: 9000 + Math.random() * 3000, easing: 'linear' });
+          el.style.cssText = 'width:' + len + 'px;height:1px;top:' + pos + 'px;background:' + grad;
         } else {
-          line.style.cssText = 'width:1px;height:' + len + 'px;left:' + pos +
-            'px;top:0;opacity:0;z-index:1;background:linear-gradient(to bottom,transparent,rgba(' + color + ',.22),transparent)';
-          line.animate([
-            { transform: 'translateY(' + (-len) + 'px)', opacity: 0 },
-            { opacity: 1, offset: 0.15 },
-            { opacity: 1, offset: 0.85 },
-            { transform: 'translateY(' + vh + 'px)', opacity: 0 }
-          ], { duration: 9000 + Math.random() * 3000, easing: 'linear' });
+          el.style.cssText = 'width:1px;height:' + len + 'px;left:' + pos + 'px;background:' + grad;
         }
+        host.appendChild(el);
+
+        var duration = 12000 + Math.random() * 4000;
+        var anim = el.animate([
+          { transform: 'translate' + axis + '(' + from + 'px)' },
+          { transform: 'translate' + axis + '(' + to + 'px)' }
+        ], { duration: duration, easing: 'linear' });
+        anim.onfinish = function () { el.remove(); };
+        setTimeout(function () { el.remove(); }, duration + 5000); // safety net
         schedule();
       }
 
