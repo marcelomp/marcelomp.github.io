@@ -6,8 +6,8 @@
   <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 
-  {{ $css := "css/site.css" | relURL }}
-  <link rel="stylesheet" href="{{ $css }}" />
+  {{ $css := resources.Get "css/site.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
     {{ partial "header.html" . }}
   </header>
 
-  <main id="top" class="relative z-10 max-w-2xl mx-auto px-6">
+  <main id="top" class="corner-frame relative z-10 max-w-2xl mx-auto px-6">
     {{ block "main" . }}{{ end }}
   </main>
 

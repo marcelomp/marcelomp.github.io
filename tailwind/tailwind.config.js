@@ -1,5 +1,6 @@
 /** Tailwind config for the precompiled site CSS.
- *  Rebuild with: npx tailwindcss@3.4.17 -c tailwind/tailwind.config.js -i tailwind/input.css -o static/css/site.css --minify
+ *  Output goes to assets/ so Hugo fingerprints it (cache-busting):
+ *  npx tailwindcss@3.4.17 -c tailwind/tailwind.config.js -i tailwind/input.css -o assets/css/site.css --minify
  */
 module.exports = {
   darkMode: 'class',
