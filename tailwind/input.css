@@ -87,6 +87,7 @@
   width: 0;
   height: 0;
   opacity: 0;
+  z-index: 1; /* above the ::after grid layer, which otherwise paints over children */
   pointer-events: none;
   will-change: transform;
 }

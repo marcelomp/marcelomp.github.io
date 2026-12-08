@@ -97,9 +97,9 @@
         var dark = document.documentElement.classList.contains('dark');
         var color = dark ? '138,168,208' : '62,111,168';
 
-        // Length: 18–35% of the travel axis, at least 120px.
+        // Length: 25–45% of the travel axis, at least 140px.
         var span = horizontal ? vw : vh;
-        var len = Math.max(120, (0.18 + Math.random() * 0.17) * span);
+        var len = Math.max(140, (0.25 + Math.random() * 0.2) * span);
 
         // Spawn on a random grid line (not the outermost ones).
         var lanes = Math.floor(span / CELL) - 2;
@@ -107,22 +107,22 @@
 
         if (horizontal) {
           line.style.cssText = 'width:' + len + 'px;height:1px;top:' + pos +
-            'px;left:0;opacity:0;background:linear-gradient(to right,transparent,rgba(' + color + ',.4),transparent)';
+            'px;left:0;opacity:0;z-index:1;background:linear-gradient(to right,transparent,rgba(' + color + ',.65),transparent)';
           line.animate([
             { transform: 'translateX(' + (-len) + 'px)', opacity: 0 },
-            { opacity: 1, offset: 0.18 },
-            { opacity: 1, offset: 0.82 },
+            { opacity: 1, offset: 0.15 },
+            { opacity: 1, offset: 0.85 },
             { transform: 'translateX(' + vw + 'px)', opacity: 0 }
-          ], { duration: 2800 + Math.random() * 1600, easing: 'ease-in-out' });
+          ], { duration: 2000 + Math.random() * 1200, easing: 'ease-in-out' });
         } else {
           line.style.cssText = 'width:1px;height:' + len + 'px;left:' + pos +
-            'px;top:0;opacity:0;background:linear-gradient(to bottom,transparent,rgba(' + color + ',.4),transparent)';
+            'px;top:0;opacity:0;z-index:1;background:linear-gradient(to bottom,transparent,rgba(' + color + ',.65),transparent)';
           line.animate([
             { transform: 'translateY(' + (-len) + 'px)', opacity: 0 },
-            { opacity: 1, offset: 0.18 },
-            { opacity: 1, offset: 0.82 },
+            { opacity: 1, offset: 0.15 },
+            { opacity: 1, offset: 0.85 },
             { transform: 'translateY(' + vh + 'px)', opacity: 0 }
-          ], { duration: 2800 + Math.random() * 1600, easing: 'ease-in-out' });
+          ], { duration: 2000 + Math.random() * 1200, easing: 'ease-in-out' });
         }
         schedule();
       }
@@ -131,7 +131,7 @@
         setTimeout(function () {
           if (!document.hidden) sweep();
           else schedule(); // tab in background: retry after another delay
-        }, 3000 + Math.random() * 7000);
+        }, 900 + Math.random() * 2100);
       }
 
       schedule();
