@@ -13,13 +13,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
+    // Apply the stored theme choice before first paint. Values:
+    // 'light' | 'dark' | 'system' (default). Falls back to system when
+    // storage is unavailable.
     (function () {
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) {}
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (stored === 'dark' || (!stored && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
+      var pref = 'system';
+      try { pref = localStorage.getItem('theme') || 'system'; } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
     })();
   </script>
 
@@ -46,11 +47,48 @@
   </footer>
 
   <script>
-    function toggleTheme() {
-      var isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-    }
-    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    // Theme segmented control (light / dark / system). The choice is
+    // persisted to localStorage; if storage is unavailable (blocked,
+    // private mode), it falls back to an in-memory variable for the
+    // session. 'system' tracks the OS preference live.
+    (function () {
+      var mem = null;
+      function getPref() {
+        try { return localStorage.getItem('theme') || 'system'; }
+        catch (e) { return mem || 'system'; }
+      }
+      function store(p) {
+        try { localStorage.setItem('theme', p); }
+        catch (e) { mem = p; }
+      }
+
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      function resolve(p) { return p === 'system' ? (media.matches ? 'dark' : 'light') : p; }
+      function apply(p) { document.documentElement.classList.toggle('dark', p === 'dark'); }
+
+      var opts = document.querySelectorAll('.theme-opt');
+      function select(p) {
+        store(p);
+        apply(resolve(p));
+        opts.forEach(function (b) {
+          b.setAttribute('aria-checked', b.dataset.theme === p ? 'true' : 'false');
+        });
+      }
+
+      opts.forEach(function (b) {
+        b.addEventListener('click', function () { select(b.dataset.theme); });
+      });
+
+      // While in system mode, follow OS theme changes live.
+      var onMedia = function () { if (getPref() === 'system') apply(media.matches ? 'dark' : 'light'); };
+      if (media.addEventListener) media.addEventListener('change', onMedia);
+
+      // Reflect the current preference on the control.
+      var pref = getPref();
+      opts.forEach(function (b) {
+        b.setAttribute('aria-checked', b.dataset.theme === pref ? 'true' : 'false');
+      });
+    })();
 
     var menu = document.getElementById('mobile-menu');
     document.getElementById('menu-toggle').addEventListener('click', function () { menu.classList.toggle('hidden'); });

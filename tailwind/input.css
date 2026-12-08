@@ -9,6 +9,11 @@
   .dark { --accent: #8aa8d0; }
 }
 
+/* ===== Theme segmented control ===== */
+.theme-opt { @apply px-2.5 py-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors; }
+.theme-opt + .theme-opt { @apply border-l border-zinc-200 dark:border-zinc-800; }
+.theme-opt[aria-checked="true"] { @apply bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100; }
+
 /* ===== Markdown content (about section, post bodies) ===== */
 @layer components {
   .md-content p { @apply text-zinc-600 dark:text-zinc-400; }

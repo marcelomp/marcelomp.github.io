@@ -5,10 +5,11 @@
     <a href="{{ $home }}#work" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">work</a>
     <a href="{{ $home }}#writing" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">writing</a>
     <a href="{{ $home }}#about" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">about</a>
-    <button id="theme-toggle" aria-label="Toggle theme" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
-      <span class="hidden dark:inline">light</span>
-      <span class="inline dark:hidden">dark</span>
-    </button>
+    <div class="flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 overflow-hidden font-mono text-[11px]" role="radiogroup" aria-label="Color theme">
+      <button type="button" data-theme="light" role="radio" aria-checked="false" class="theme-opt">light</button>
+      <button type="button" data-theme="dark" role="radio" aria-checked="false" class="theme-opt">dark</button>
+      <button type="button" data-theme="system" role="radio" aria-checked="true" class="theme-opt">system</button>
+    </div>
     <button id="menu-toggle" aria-label="Open menu" class="sm:hidden text-zinc-500">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
