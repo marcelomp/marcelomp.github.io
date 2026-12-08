@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="{{ $css }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
     (function () {
@@ -33,12 +33,12 @@
     {{ partial "header.html" . }}
   </header>
 
-  <main id="top" class="max-w-2xl mx-auto px-6">
+  <main id="top" class="relative z-10 max-w-2xl mx-auto px-6">
     {{ block "main" . }}{{ end }}
   </main>
 
   <!-- ===== Footer ===== -->
-  <footer class="border-t border-zinc-200 dark:border-zinc-900">
+  <footer class="relative z-10 border-t border-zinc-200 dark:border-zinc-900">
     <div class="max-w-2xl mx-auto px-6 py-8 flex items-center justify-between font-mono text-[12px] text-zinc-400 dark:text-zinc-600">
       <span>&copy; {{ now.Format "2006" }} {{ .Site.Params.author }}</span>
       <span class="select-none">-- EOF --</span>

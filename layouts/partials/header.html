@@ -1,10 +1,10 @@
 <nav class="max-w-2xl mx-auto px-6 h-12 flex items-center justify-between font-mono text-[13px]">
   {{ $home := "" | relURL }}
-  <a href="{{ $home }}#top" class="text-zinc-900 dark:text-zinc-100 hover:text-emerald-500 transition-colors">~/{{ .Site.Params.author }}</a>
+  <a href="{{ $home }}#top" class="text-zinc-900 dark:text-zinc-100 hover:text-accent-light dark:hover:text-accent-dark transition-colors">~/{{ .Site.Params.author }}</a>
   <div class="flex items-center gap-6">
-    <a href="{{ $home }}#work" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">work</a>
-    <a href="{{ $home }}#writing" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">writing</a>
-    <a href="{{ $home }}#about" class="hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">about</a>
+    <a href="{{ $home }}#work" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">work</a>
+    <a href="{{ $home }}#writing" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">writing</a>
+    <a href="{{ $home }}#about" class="nav-link hidden sm:inline text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">about</a>
     <button id="theme-toggle" aria-label="Toggle theme" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
       <span class="hidden dark:inline">light</span>
       <span class="inline dark:hidden">dark</span>

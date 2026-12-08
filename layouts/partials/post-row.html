@@ -1,7 +1,8 @@
 <a href="{{ .RelPermalink }}" class="group flex items-baseline gap-4 py-4">
   <span class="font-mono text-[12px] text-zinc-400 dark:text-zinc-600 w-20 shrink-0 hidden sm:block">{{ .Date.Format "2006-01-02" }}</span>
-  <span class="flex-1">
-    <span class="text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-500 transition-colors">{{ .Title }}</span>
+  <span class="flex-1 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 transition-transform duration-200">
+    <span class="text-zinc-900 dark:text-zinc-100 group-hover:text-accent-light dark:group-hover:text-accent-dark transition-colors">{{ .Title }}</span>
+    <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700 group-hover:text-accent-light dark:group-hover:text-accent-dark transition-colors">&nbsp;&rarr;</span>
     <span class="block sm:hidden font-mono text-[11px] text-zinc-400 mt-0.5">{{ .Date.Format "2006-01-02" }}</span>
   </span>
   <span class="font-mono text-[12px] text-zinc-400 dark:text-zinc-600 shrink-0">{{ .ReadingTime }}m</span>

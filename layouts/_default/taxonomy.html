@@ -6,7 +6,7 @@
     {{ range .Pages }}
     <li>
       <a href="{{ .RelPermalink }}" class="group flex items-baseline justify-between gap-4 py-4">
-        <span class="text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-500 transition-colors">{{ .Title }}</span>
+        <span class="text-zinc-900 dark:text-zinc-100 group-hover:text-accent-light dark:group-hover:text-accent-dark transition-colors">{{ .Title }}</span>
         <span class="font-mono text-[12px] text-zinc-400 dark:text-zinc-600 shrink-0">{{ len .Pages }} post{{ if gt (len .Pages) 1 }}s{{ end }}</span>
       </a>
     </li>

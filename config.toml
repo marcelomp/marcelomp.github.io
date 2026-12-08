@@ -29,10 +29,6 @@ title = 'marcelo — software engineer'
     name = 'instagram'
     url = 'https://instagram.com/uifab'
 
-  [[params.social]]
-    name = 'tiktok'
-    url = 'https://tiktok.com/@uifab'
-
 # Syntax highlight on code blocks
 [markup]
 [markup.highlight]
