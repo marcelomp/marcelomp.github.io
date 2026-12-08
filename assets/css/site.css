@@ -80,7 +80,7 @@ body { margin: 0; background: #0a0a0a; }
   position: absolute; left: -450px; top: -450px; transform: rotate(135deg);
   width: 900px; height: 900px; fill: none; stroke: var(--acc);
   stroke-width: 1; opacity: .1;
-  animation: lam 149s steps(149) infinite;
+  animation: lam 149s linear infinite;
 }
 .sph circle, .sph ellipse { vector-effect: non-scaling-stroke; }
 .mer { --L: calc(var(--lam) + var(--k) * 22.5deg); transform: matrix(calc(sin(var(--L)) * 380), calc(cos(var(--L)) * 268.7), 0, -268.7, 400, 400); }
