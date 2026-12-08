@@ -23,10 +23,10 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Workflow
 
-- **Do not commit or push without explicit go-ahead.** Iterate locally
-  and verify first. Exception: when working with the user in a remote
-  session where they cannot see localhost, pushing to `main` (deploying)
-  is how they review — push each approved iteration.
+- **Committing and pushing is pre-approved** (standing permission,
+  2026-12-08) — commit and push changes unless the user says otherwise.
+  Still verify a production build first, and confirm the deploy succeeds
+  and the change is served at uifab.dev.
 - Never commit local tooling: `.claude/` is gitignored — keep it that way.
   Do not use `git add -A` without checking `git status` first.
 - Never force-push without confirming the target commit is your own
