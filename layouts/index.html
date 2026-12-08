@@ -1,5 +1,7 @@
 {{ define "main" }}
-  <div class="backdrop" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="scanline" id="scanline"></div>
+  </div>
 
   <!-- ===== Hero ===== -->
   <section class="fade-in py-20 md:py-32 font-mono">
@@ -77,4 +79,62 @@
       stack: {{ delimit .Site.Params.stack " · " }}
     </p>
   </section>
+
+  <script>
+    // Scan line: a thin gradient-ended line that occasionally sweeps
+    // across the backdrop grid — random axis, random grid line, random
+    // interval. Decorative only: disabled for reduced-motion users.
+    (function () {
+      var line = document.getElementById('scanline');
+      if (!line) return;
+      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+      var CELL = 44; // must match the grid tile size in input.css
+
+      function sweep() {
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var horizontal = Math.random() < 0.5;
+        var dark = document.documentElement.classList.contains('dark');
+        var color = dark ? '138,168,208' : '62,111,168';
+
+        // Length: 18–35% of the travel axis, at least 120px.
+        var span = horizontal ? vw : vh;
+        var len = Math.max(120, (0.18 + Math.random() * 0.17) * span);
+
+        // Spawn on a random grid line (not the outermost ones).
+        var lanes = Math.floor(span / CELL) - 2;
+        var pos = lanes > 0 ? (1 + Math.floor(Math.random() * lanes)) * CELL : CELL;
+
+        if (horizontal) {
+          line.style.cssText = 'width:' + len + 'px;height:1px;top:' + pos +
+            'px;left:0;opacity:0;background:linear-gradient(to right,transparent,rgba(' + color + ',.4),transparent)';
+          line.animate([
+            { transform: 'translateX(' + (-len) + 'px)', opacity: 0 },
+            { opacity: 1, offset: 0.18 },
+            { opacity: 1, offset: 0.82 },
+            { transform: 'translateX(' + vw + 'px)', opacity: 0 }
+          ], { duration: 2800 + Math.random() * 1600, easing: 'ease-in-out' });
+        } else {
+          line.style.cssText = 'width:1px;height:' + len + 'px;left:' + pos +
+            'px;top:0;opacity:0;background:linear-gradient(to bottom,transparent,rgba(' + color + ',.4),transparent)';
+          line.animate([
+            { transform: 'translateY(' + (-len) + 'px)', opacity: 0 },
+            { opacity: 1, offset: 0.18 },
+            { opacity: 1, offset: 0.82 },
+            { transform: 'translateY(' + vh + 'px)', opacity: 0 }
+          ], { duration: 2800 + Math.random() * 1600, easing: 'ease-in-out' });
+        }
+        schedule();
+      }
+
+      function schedule() {
+        setTimeout(function () {
+          if (!document.hidden) sweep();
+          else schedule(); // tab in background: retry after another delay
+        }, 3000 + Math.random() * 7000);
+      }
+
+      schedule();
+    })();
+  </script>
 {{ end }}

@@ -76,6 +76,21 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%233f3f46' stroke-opacity='.5' stroke-dasharray='5 7'/%3E%3C/svg%3E");
 }
 
+/* ===== Scan line: sweeps across the backdrop grid =====
+   A 1px line with gradient-faded ends, spawned at a random grid
+   line (horizontal or vertical) by JS. Base state: invisible;
+   the sweep animates transform + opacity only (compositor). */
+.scanline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* ===== Viewfinder corners framing the main column =====
    Four small L-brackets at the corners of the content column,
    drafted-sheet style. Static background gradients — no extra DOM. */
