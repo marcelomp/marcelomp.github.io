@@ -14,7 +14,7 @@ title = 'marcelo — ai engineer'
   author = 'marcelo'
   tagline = 'I build backend systems, mobile apps and developer tools — with modular architectures, reusable components and separation of concerns.'
   role = 'ai engineer'
-  currently = 'ai engineer'
+  currently = 'orchestrating agents to build incredible things!'
 
   # Social links shown in the about section
   [[params.social]]
