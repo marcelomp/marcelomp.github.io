@@ -1,6 +1,6 @@
 baseURL = 'https://uifab.dev/'
 languageCode = 'en-us'
-title = 'marcelo — AI Engineer'
+title = 'marcelo — ai engineer'
 
 [services]
   [services.googleAnalytics]
@@ -13,8 +13,8 @@ title = 'marcelo — AI Engineer'
   description = 'AI Engineer with full stack experience (Java, Spring Boot), iOS (Swift, ObjC), TypeScript, React, Flutter and Agentic SDLC workflow agent orchestration, architecture and system design.'
   author = 'marcelo'
   tagline = 'I build backend systems, mobile apps and developer tools — with modular architectures, reusable components and separation of concerns.'
-  role = 'AI Engineer'
-  currently = 'AI Engineer'
+  role = 'ai engineer'
+  currently = 'ai engineer'
 
   # Social links shown in the about section
   [[params.social]]
