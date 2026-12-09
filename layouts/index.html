@@ -3,7 +3,7 @@
   <div class="hero">
     <i class="pl tl"></i><i class="pl tr"></i>
     <div class="cmd"><span>$&nbsp;</span><span class="type">whoami</span><span class="caret"></span></div>
-    <h1 class="rise" style="animation-delay:1.1s">{{ .Site.Params.author }} — <em>software engineer</em></h1>
+    <h1 class="rise" style="animation-delay:1.1s">{{ .Site.Params.author }} — <em>{{ .Site.Params.role }}</em></h1>
     <p class="lead rise" style="animation-delay:1.3s">{{ .Site.Params.tagline }}</p>
     <div class="rise" style="animation-delay:1.5s">
       <span class="status"><span class="dot"></span>currently <b>{{ .Site.Params.currently }}</b></span>
@@ -56,6 +56,6 @@
     <i class="pl bl"></i><i class="pl br"></i>
     <h2><b>//</b> about</h2>
     {{ with .Site.GetPage "/about" }}<div class="md">{{ .Content }}</div>{{ end }}
-    <div class="stack">{{ range .Site.Params.stack }}<span>{{ . }}</span>{{ end }}</div>
+    {{ partial "stack.html" . }}
   </section>
 {{ end }}

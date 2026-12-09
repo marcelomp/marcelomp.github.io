@@ -1,0 +1,29 @@
+{{ $labels := slice "learning" "familiar" "comfortable" "strong" "daily driver" }}
+<div class="stack">
+  <h3 class="stack-title"><b>//</b> stack</h3>
+  <p class="stack-cmd">$ ls stack/ --sort=level</p>
+  <ul class="stack-legend" aria-label="legend">
+    <li><span class="meter" aria-hidden="true"><b>█</b><span class="off">░░░░</span></span> learning</li>
+    <li><span class="meter" aria-hidden="true"><b>██</b><span class="off">░░░</span></span> familiar</li>
+    <li><span class="meter" aria-hidden="true"><b>███</b><span class="off">░░</span></span> comfortable</li>
+    <li><span class="meter" aria-hidden="true"><b>████</b><span class="off">░</span></span> strong</li>
+    <li><span class="meter" aria-hidden="true"><b>█████</b><span class="off"></span></span> daily driver</li>
+  </ul>
+  <div class="stack-grid">
+    {{ range .Site.Data.stack.group }}
+    <div class="stack-group">
+      <h4><b>//</b> {{ .name }}</h4>
+      <ul>
+        {{ range .skill }}
+        <li{{ with .title }} title="{{ . }}"{{ end }}>
+          <span class="name">{{ .name }}</span>
+          <span class="meter" role="img" aria-label="{{ index $labels (sub (int .level) 1) }}, level {{ .level }} of 5">
+            <b>{{ range seq (int .level) }}█{{ end }}</b><span class="off">{{ range seq (sub 5 (int .level)) }}░{{ end }}</span>
+          </span>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </div>
+</div>

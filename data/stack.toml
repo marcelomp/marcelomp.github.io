@@ -1,0 +1,165 @@
+# Tech stack shown in the "about" section as terminal-style meters.
+# level: 1 learning · 2 familiar · 3 comfortable · 4 strong · 5 daily driver
+# title: optional hover note shown as a tooltip on the row.
+
+[[group]]
+name = "frameworks"
+  [[group.skill]]
+  name = "uikit"
+  level = 5
+  [[group.skill]]
+  name = "swiftui"
+  level = 5
+  [[group.skill]]
+  name = "spring"
+  level = 4
+  title = "Spring Boot"
+  [[group.skill]]
+  name = "react"
+  level = 3
+  [[group.skill]]
+  name = "flutter"
+  level = 3
+  title = "iOS, Android"
+
+[[group]]
+name = "arch"
+  [[group.skill]]
+  name = "mvvm-c"
+  level = 5
+  title = "architectural pattern"
+  [[group.skill]]
+  name = "mvp-c"
+  level = 4
+  title = "architectural pattern"
+  [[group.skill]]
+  name = "mvc"
+  level = 4
+  [[group.skill]]
+  name = "solid"
+  level = 4
+  [[group.skill]]
+  name = "offline-first"
+  level = 4
+
+[[group]]
+name = "messaging & apis"
+    [[group.skill]]
+    name = "rest"
+    level = 5
+    [[group.skill]]
+    name = "grpc"
+    level = 4
+    [[group.skill]]
+    name = "graphql"
+    level = 3
+    [[group.skill]]
+    name = "websockets"
+    level = 3
+    [[group.skill]]
+    name = "sse"
+    level = 3
+
+[[group]]
+name = "data"
+  [[group.skill]]
+  name = "postgres"
+  level = 4
+  [[group.skill]]
+  name = "pgvector"
+  level = 3
+  [[group.skill]]
+  name = "redis"
+  level = 4
+  [[group.skill]]
+  name = "sqlite"
+  level = 4
+
+[[group]]
+name = "infra"
+  [[group.skill]]
+  name = "docker"
+  level = 4
+  [[group.skill]]
+  name = "linux"
+  level = 5
+  [[group.skill]]
+  name = "aws / s3"
+  level = 4
+  [[group.skill]]
+  name = "gcp"
+  level = 4
+  title = "Google Cloud"
+  [[group.skill]]
+  name = "kubernetes"
+  level = 4
+  [[group.skill]]
+  name = "terraform"
+  level = 3
+
+[[group]]
+name = "observability & tooling"
+  [[group.skill]]
+  name = "git"
+  level = 5
+  [[group.skill]]
+  name = "github actions"
+  level = 4
+  [[group.skill]]
+  name = "grafana"
+  level = 4
+  [[group.skill]]
+  name = "prometheus"
+  level = 4
+
+[[group]]
+name = "ai & agents"
+  [[group.skill]]
+  name = "mcp"
+  level = 4
+  [[group.skill]]
+  name = "skills"
+  level = 4
+  [[group.skill]]
+  name = "rag"
+  level = 4
+  title = "retrieval-augmented generation"
+  [[group.skill]]
+  name = "agentic sdlc"
+  level = 4
+  title = "workflow agent orchestration"
+  [[group.skill]]
+  name = "claude-code"
+  level = 4
+  title = "agent harness"
+
+  [[group]]
+  name = "languages"
+    [[group.skill]]
+    name = "go"
+    level = 3
+    title = "services, CLIs, queues"
+    [[group.skill]]
+    name = "sql"
+    level = 4
+    [[group.skill]]
+    name = "typescript"
+    level = 4
+    [[group.skill]]
+    name = "java"
+    level = 4
+    title = "Spring Boot, services"
+    [[group.skill]]
+    name = "swift"
+    level = 5
+    title = "iOS"
+    [[group.skill]]
+    name = "python"
+    level = 3
+    [[group.skill]]
+    name = "objc"
+    level = 5
+    title = "iOS"
+    [[group.skill]]
+    name = "c++"
+    level = 3

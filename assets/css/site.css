@@ -211,9 +211,26 @@ section { padding: 64px 28px; border-top: 1px solid var(--line); position: relat
    the bottom corner marks on grid intersections. */
 .about { padding-bottom: 50px; }
 .about p { max-width: 62ch; color: var(--sub); margin: 0 0 18px; }
-.stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.stack span { border: 1px solid var(--line); border-radius: 0; padding: 4px 14px; color: var(--fg); transition: transform .3s, border-color .3s, color .3s; }
-.stack span:hover { transform: translateY(-3px); border-color: var(--acc); color: var(--acc); }
+
+/* stack (terminal-style meters) */
+.stack { margin-top: 40px; }
+.stack-title { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin: 0 0 8px; }
+.stack-title b { color: var(--acc); font-weight: 500; }
+.stack-cmd { margin: 0 0 22px; color: var(--dim); font-size: 13px; }
+.stack-legend { display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; margin: 0 0 32px; padding: 0; font-size: 12px; color: var(--mut); }
+.stack-legend li { display: inline-flex; align-items: baseline; gap: 8px; }
+.stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 36px 48px; }
+.stack-group h4 { margin: 0 0 12px; font-size: 13px; font-weight: 400; color: var(--dim); letter-spacing: .06em; }
+.stack-group h4 b { color: var(--acc); font-weight: 400; }
+.stack-group ul { list-style: none; margin: 0; padding: 0; }
+.stack-group li { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 3px 0; }
+.stack-group li::before { content: ">"; position: absolute; left: -1.5ch; color: var(--acc); opacity: 0; }
+.stack-group li:hover::before { opacity: .6; }
+.stack-group li[title] { cursor: help; }
+.meter { font-variant-ligatures: none; letter-spacing: .05em; white-space: nowrap; color: var(--dim); }
+.meter b { font-weight: 400; color: var(--acc); }
+.meter .off { opacity: .25; }
+@media (max-width: 480px) { .stack-group li::before { display: none; } }
 
 /* ===== Post pages / markdown content ===== */
 .pagehead { padding: 88px 28px 0; }

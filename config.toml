@@ -1,6 +1,6 @@
 baseURL = 'https://uifab.dev/'
 languageCode = 'en-us'
-title = 'marcelo — software engineer'
+title = 'marcelo — AI Engineer'
 
 [services]
   [services.googleAnalytics]
@@ -10,11 +10,11 @@ title = 'marcelo — software engineer'
   tag = 'tags'
 
 [params]
-  description = 'Software engineer. Backend systems, developer tooling, and notes on building reliable software.'
+  description = 'AI Engineer with full stack experience (Java, Spring Boot), iOS (Swift, ObjC), TypeScript, React, Flutter and Agentic SDLC workflow agent orchestration, architecture and system design.'
   author = 'marcelo'
-  tagline = 'I build backend systems and developer tools. I like small dependencies, boring architecture, and code that reads like it was written on purpose.'
-  currently = 'distributed systems, mostly Go & Rust'
-  stack = ['go', 'rust', 'typescript', 'postgres', 'kubernetes', 'kafka', 'grpc']
+  tagline = 'I build backend systems, mobile apps and developer tools — with modular architectures, reusable components and separation of concerns.'
+  role = 'AI Engineer'
+  currently = 'AI Engineer'
 
   # Social links shown in the about section
   [[params.social]]
@@ -25,9 +25,9 @@ title = 'marcelo — software engineer'
     name = 'linkedin'
     url = 'https://www.linkedin.com/in/marcelo-pereira-3bba2270/'
 
-  [[params.social]]
-    name = 'instagram'
-    url = 'https://instagram.com/uifab'
+  # [[params.social]]
+  #   name = 'instagram'
+  #   url = 'https://instagram.com/uifab'
 
 # Syntax highlight on code blocks
 [markup]

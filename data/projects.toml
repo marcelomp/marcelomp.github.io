@@ -2,25 +2,7 @@
 # To add a project, copy one of these blocks and edit the fields.
 
 [[project]]
-name = 'queue-lite'
+name = 'marvelous'
 year = 2025
-description = 'Persistent message queue with at-least-once delivery. Embeds or runs standalone.'
-stack = ['go', 'boltdb', 'cli']
-
-[[project]]
-name = 'devdash'
-year = 2024
-description = 'Terminal dashboard for CI, PRs, and deploys across all your repos.'
-stack = ['rust', 'tui', 'graphql']
-
-[[project]]
-name = 'api-collab'
-year = 2024
-description = 'Real-time collaborative API client. Design, test, and share HTTP requests.'
-stack = ['typescript', 'websockets']
-
-[[project]]
-name = 's3snap'
-year = 2023
-description = 'Incremental S3 backup with client-side encryption and point-in-time restore.'
-stack = ['go', 'cli']
+description = 'Window snapping for Linux.'
+stack = ['odin', 'dbus', 'gtk']
