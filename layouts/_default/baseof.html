@@ -58,5 +58,32 @@
     });
   })();
 </script>
+
+<script>
+  // Grid snap: the closing corner marks sit on the About section's bottom
+  // edge, and their 1px rules are drawn 1px above that edge. Nudge the
+  // section's bottom padding so those rules land exactly on the backdrop's
+  // 45px grid, whatever the content height or viewport width.
+  (function () {
+    var about = document.querySelector('.about');
+    if (!about) return;
+    var GRID = 45, raf;
+    function snap() {
+      about.style.paddingBottom = '';
+      var rule = about.getBoundingClientRect().bottom + window.scrollY - 1;
+      var d = rule % GRID;
+      if (d > GRID / 2) d -= GRID;
+      var pad = parseFloat(getComputedStyle(about).paddingBottom) || 0;
+      about.style.paddingBottom = (pad - d) + 'px';
+    }
+    function schedule() {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(snap);
+    }
+    window.addEventListener('resize', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+    snap();
+  })();
+</script>
 </body>
 </html>
