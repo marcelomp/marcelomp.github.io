@@ -1,6 +1,6 @@
 baseURL = 'https://bitwork.dev/'
 languageCode = 'en-us'
-title = 'marcelo — ai engineer'
+title = 'marcelo — software engineer'
 
 [services]
   [services.googleAnalytics]
@@ -10,10 +10,10 @@ title = 'marcelo — ai engineer'
   tag = 'tags'
 
 [params]
-  description = 'AI Engineer with full stack experience (Java, Spring Boot), iOS (Swift, ObjC), TypeScript, React, Flutter and Agentic SDLC workflow agent orchestration, architecture and system design.'
+  description = 'Software Engineer with AI engineering skills (agentic SDLC, MCP, RAG, Claude Code) and full stack experience (Java, Spring Boot), iOS (Swift, ObjC), TypeScript, React, Flutter, architecture and system design.'
   author = 'marcelo'
   tagline = 'I build backend systems, mobile apps and developer tools — with modular architectures, reusable components and separation of concerns.'
-  role = 'ai engineer'
+  role = 'software engineer'
   currently = 'orchestrating agents to build incredible things!'
 
   # Social links shown in the about section
