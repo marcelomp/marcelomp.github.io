@@ -73,16 +73,17 @@ body { margin: 0; background: #0a0a0a; }
 @keyframes sth { 0% { -webkit-mask-position: -340px 0; mask-position: -340px 0; } 100% { -webkit-mask-position: 1800px 0; mask-position: 1800px 0; } }
 @keyframes stv { 0% { -webkit-mask-position: 0 -340px; mask-position: 0 -340px; } 100% { -webkit-mask-position: 0 1300px; mask-position: 0 1300px; } }
 
-/* wireframe globe (static SVG: graticule + continent outlines) */
+/* orbital sphere (meridians rotate via --lam) */
+@property --lam { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@keyframes lam { from { --lam: 0deg; } to { --lam: 22.5deg; } }
 .sph {
-  position: absolute; left: -275px; top: calc(100vh - 1020px);
-  width: 810px; height: 810px; opacity: .1;
-  transform: perspective(1000px) rotateX(26deg) rotateY(-14deg) translateZ(40px);
+  position: absolute; left: -450px; top: -450px; transform: rotate(135deg);
+  width: 900px; height: 900px; fill: none; stroke: var(--acc);
+  stroke-width: 1; opacity: .1;
+  animation: lam 15s linear infinite;
 }
-.sph .limb, .sph .g, .sph .l { fill: none; stroke: var(--acc); stroke-linejoin: round; }
-.sph .limb { stroke-width: 1; opacity: .85; }
-.sph .g { stroke-width: .8; opacity: .55; }
-.sph .l { stroke-width: 1.15; }
+.sph circle, .sph ellipse { vector-effect: non-scaling-stroke; }
+.mer { --L: calc(var(--lam) + var(--k) * 22.5deg); transform: matrix(calc(sin(var(--L)) * 380), calc(cos(var(--L)) * 268.7), 0, -268.7, 400, 400); }
 
 /* scattered geometric shapes */
 .sh { position: absolute; color: var(--shape); }
