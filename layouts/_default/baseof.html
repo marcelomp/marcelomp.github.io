@@ -6,6 +6,12 @@
   <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16.png" | relURL }}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}" />
+
   {{ $css := resources.Get "css/site.css" | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
