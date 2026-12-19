@@ -14,10 +14,7 @@
     <div class="hd hdv" style="left:900px;animation-duration:23s;animation-delay:6s"></div>
     <div class="hd hdv" style="left:1215px;animation-duration:18s;animation-delay:9s"></div>
   </div>
-  <canvas class="sph" aria-hidden="true"></canvas>
-  {{ $js := resources.Get "js/globe.js" }}
-  {{ $bundle := printf "const LAND=%s;\n%s" (jsonify .Site.Data.globe.rings) $js.Content | resources.FromString "js/globe.js" | minify | fingerprint }}
-  <script src="{{ $bundle.RelPermalink }}" defer></script>
+  {{ (resources.Get "globe.svg").Content | safeHTML }}
   <div class="sh spin" style="left:74%;top:70px"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="86" stroke-dasharray="3 7"></circle><circle cx="90" cy="90" r="52"></circle></svg></div>
   <!-- Crosses read as grid marks, so they sit on 45px intersections:
        centre at 50% ± 45k px, top at 45k px minus half the mark size. -->
