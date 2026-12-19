@@ -14,24 +14,10 @@
     <div class="hd hdv" style="left:900px;animation-duration:23s;animation-delay:6s"></div>
     <div class="hd hdv" style="left:1215px;animation-duration:18s;animation-delay:9s"></div>
   </div>
-  <svg class="sph" viewBox="0 0 800 800">
-    <circle cx="400" cy="400" r="380"></circle>
-    <ellipse cx="400" cy="400" rx="380" ry="268.7"></ellipse>
-    <ellipse cx="400" cy="265.7" rx="329.1" ry="232.7"></ellipse>
-    <ellipse cx="400" cy="534.3" rx="329.1" ry="232.7"></ellipse>
-    <ellipse cx="400" cy="167.3" rx="190" ry="134.4"></ellipse>
-    <ellipse cx="400" cy="632.7" rx="190" ry="134.4"></ellipse>
-    <ellipse cx="400" cy="135.4" rx="66" ry="46.6"></ellipse>
-    <ellipse cx="400" cy="664.6" rx="66" ry="46.6"></ellipse>
-    <circle class="mer" r="1" style="--k:0"></circle>
-    <circle class="mer" r="1" style="--k:1"></circle>
-    <circle class="mer" r="1" style="--k:2"></circle>
-    <circle class="mer" r="1" style="--k:3"></circle>
-    <circle class="mer" r="1" style="--k:4"></circle>
-    <circle class="mer" r="1" style="--k:5"></circle>
-    <circle class="mer" r="1" style="--k:6"></circle>
-    <circle class="mer" r="1" style="--k:7"></circle>
-  </svg>
+  <canvas class="sph" aria-hidden="true"></canvas>
+  {{ $js := resources.Get "js/globe.js" }}
+  {{ $bundle := printf "const LAND=%s;\n%s" (jsonify .Site.Data.globe.rings) $js.Content | resources.FromString "js/globe.js" | minify | fingerprint }}
+  <script src="{{ $bundle.RelPermalink }}" defer></script>
   <div class="sh spin" style="left:74%;top:70px"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="86" stroke-dasharray="3 7"></circle><circle cx="90" cy="90" r="52"></circle></svg></div>
   <!-- Crosses read as grid marks, so they sit on 45px intersections:
        centre at 50% ± 45k px, top at 45k px minus half the mark size. -->
