@@ -4,7 +4,7 @@ Guidance for AI agents (and humans) working on this repo.
 
 ## Project
 
-Personal site for Marcelo ([uifab.dev](https://uifab.dev)) — a Hugo static
+Personal site for Marcelo ([bitwork.dev](https://bitwork.dev)) — a Hugo static
 site with custom layouts (no theme). Single-page home (hero / work /
 writing / about) plus post and archive pages. Deployed to GitHub Pages
 via `.github/workflows/hugo.yaml` on every push to `main`.
@@ -26,7 +26,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 - **Committing and pushing is pre-approved** (standing permission,
   2026-12-08) — commit and push changes unless the user says otherwise.
   Still verify a production build first, and confirm the deploy succeeds
-  and the change is served at uifab.dev.
+  and the change is served at bitwork.dev.
 - Never commit local tooling: `.claude/` is gitignored — keep it that way.
   Do not use `git add -A` without checking `git status` first.
 - Never force-push without confirming the target commit is your own
@@ -47,9 +47,9 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
   Output goes to `assets/` (not `static/`) so Hugo fingerprints it for
   cache-busting (`site.<sha>.css`).
 - Verify a production build before pushing:
-  `hugo --gc --minify --baseURL "https://uifab.dev/" -d /tmp/build-test`
+  `hugo --gc --minify --baseURL "https://bitwork.dev/" -d /tmp/build-test`
 - Deploy after push: check `gh run list` / `gh run view <id> --json
-  conclusion` and confirm the change is actually served at uifab.dev.
+  conclusion` and confirm the change is actually served at bitwork.dev.
 
 ## Design conventions
 
